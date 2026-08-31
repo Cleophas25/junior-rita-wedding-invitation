@@ -19,6 +19,24 @@ import {
 } from "./assets/index";
 
 export default function App() {
+  const weddingDate = new Date(2026, 7, 15, 10, 0, 0);
+
+  const calculateTimeLeft = () => {
+    const now = new Date();
+    const difference = weddingDate.getTime() - now.getTime();
+
+    if (difference <= 0) {
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / (1000 * 60)) % 60),
+      seconds: Math.floor((difference / 1000) % 60),
+    };
+  };
+
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -87,33 +105,15 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
-  const [timeLeft, setTimeLeft] = useState({
-    days: 124,
-    hours: 10,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
 
   useEffect(() => {
+    setTimeLeft(calculateTimeLeft());
+
     const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        let { days, hours, minutes, seconds } = prev;
-        if (seconds > 0) seconds--;
-        else {
-          seconds = 59;
-          if (minutes > 0) minutes--;
-          else {
-            minutes = 59;
-            if (hours > 0) hours--;
-            else {
-              hours = 23;
-              if (days > 0) days--;
-            }
-          }
-        }
-        return { days, hours, minutes, seconds };
-      });
+      setTimeLeft(calculateTimeLeft());
     }, 1000);
+
     return () => clearInterval(timer);
   }, []);
 
@@ -159,10 +159,13 @@ export default function App() {
         </div>
 
         <div className="md:hidden flex justify-between w-full items-center z-50 relative">
-          <a href="#home" className="text-white hover:text-white/80 transition-colors font-medium">
+          <a
+            href="#home"
+            className="text-white hover:text-white/80 transition-colors font-medium"
+          >
             HOME
           </a>
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="text-white hover:text-white/80 transition-colors"
           >
@@ -181,22 +184,46 @@ export default function App() {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-40 bg-stone-900/95 flex flex-col items-center justify-center text-white space-y-8 uppercase tracking-[0.2em] text-sm"
           >
-            <a href="#home" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#8b8c3c] transition-colors">
+            <a
+              href="#home"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#8b8c3c] transition-colors"
+            >
               Home
             </a>
-            <a href="#story" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#8b8c3c] transition-colors">
+            <a
+              href="#story"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#8b8c3c] transition-colors"
+            >
               Our Story
             </a>
-            <a href="#details" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#8b8c3c] transition-colors">
+            <a
+              href="#details"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#8b8c3c] transition-colors"
+            >
               Details
             </a>
-            <a href="#dresscode" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#8b8c3c] transition-colors">
+            <a
+              href="#dresscode"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#8b8c3c] transition-colors"
+            >
               Dress Code
             </a>
-            <a href="#gallery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#8b8c3c] transition-colors">
+            <a
+              href="#gallery"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#8b8c3c] transition-colors"
+            >
               Gallery
             </a>
-            <a href="#rsvp" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-[#8b8c3c] transition-colors">
+            <a
+              href="#rsvp"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="hover:text-[#8b8c3c] transition-colors"
+            >
               RSVP
             </a>
           </motion.div>
@@ -232,7 +259,9 @@ export default function App() {
           >
             Junior
             <br className="md:hidden" />
-            <span className="text-white/60 italic text-6xl md:text-9xl my-4 md:my-0 md:mx-6">&</span>
+            <span className="text-white/60 italic text-6xl md:text-9xl my-4 md:my-0 md:mx-6">
+              &
+            </span>
             <br className="md:hidden" />
             Rita
           </motion.h1>
@@ -278,21 +307,25 @@ export default function App() {
             <button
               onClick={() => {
                 setIsPlaying(true);
-                document.getElementById('story')?.scrollIntoView({ behavior: 'smooth' });
+                document
+                  .getElementById("story")
+                  ?.scrollIntoView({ behavior: "smooth" });
               }}
               className="group flex flex-col items-center gap-3 text-white/80 hover:text-white transition-colors duration-300"
             >
-              <span className="text-xs uppercase tracking-widest font-medium cursor-pointer">Click To Enter our journey</span>
-              <div className="w-8 h-12 border border-white/40 rounded-full flex justify-center p-2 group-hover:border-white/80 transition-colors">
-                <div className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" />
+              <span className="text-xs uppercase tracking-widest font-medium cursor-pointer pb-5">
+                Click To Enter our journey
+              </span>
+              <div className="w-8 h-12 border border-white/40 rounded-full flex justify-center p-2 group-hover:border-white/80 transition-colors animate-bounce">
+                <div className="w-1.5 h-1.5 bg-white rounded-full" />
               </div>
             </button>
           </motion.div>
         </div>
 
         <div className="fixed bottom-6 right-6 z-100">
-          <audio 
-            ref={audioRef} 
+          <audio
+            ref={audioRef}
             loop={true}
             onEnded={() => {
               if (audioRef.current) {
@@ -300,8 +333,8 @@ export default function App() {
                 audioRef.current.play();
               }
             }}
-            src="/music.mp3" 
-            preload="auto" 
+            src="/music.mp3"
+            preload="auto"
           />
           <button
             onClick={() => setIsPlaying(!isPlaying)}
@@ -587,14 +620,14 @@ export default function App() {
 
           <div className="w-full h-96 bg-stone-200 rounded-xl overflow-hidden shadow-lg relative border border-stone-300">
             {/* Map Embed */}
-            <iframe 
-              src="https://maps.google.com/maps?q=Shiloh%20Gardens,%20Strathaven,%20Harare,%20Zimbabwe&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-              width="100%" 
-              height="100%" 
-              frameBorder="0" 
-              style={{ border: 0 }} 
-              allowFullScreen 
-              aria-hidden="false" 
+            <iframe
+              src="https://maps.google.com/maps?q=Shiloh%20Gardens,%20Strathaven,%20Harare,%20Zimbabwe&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              frameBorder="0"
+              style={{ border: 0 }}
+              allowFullScreen
+              aria-hidden="false"
               tabIndex={0}
               className="w-full h-full"
             />
@@ -606,11 +639,13 @@ export default function App() {
                 >
                   Shiloh Gardens
                 </p>
-                <p className="text-xs font-light text-white/80">Strathaven, Harare</p>
+                <p className="text-xs font-light text-white/80">
+                  Strathaven, Harare
+                </p>
               </div>
-              <a 
-                href="https://maps.google.com/maps?q=Shiloh%20Gardens,%20Strathaven,%20Harare,%20Zimbabwe" 
-                target="_blank" 
+              <a
+                href="https://maps.google.com/maps?q=Shiloh%20Gardens,%20Strathaven,%20Harare,%20Zimbabwe"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white/20 hover:bg-white/30 border border-white/40 backdrop-blur-md px-6 py-3 rounded text-white text-xs uppercase tracking-widest transition-colors flex items-center gap-2 font-medium pointer-events-auto"
               >
@@ -654,37 +689,66 @@ export default function App() {
             className="text-lg md:text-xl italic mb-10 text-[#8b8c3c]"
             style={styles.fontSerif}
           >
-            Theme: <span className="opacity-80">Black, White and Champagne</span>
+            Theme:{" "}
+            <span className="opacity-80">Black, White and Champagne</span>
           </p>
 
           <p className="text-[#2e4558] mb-12 text-sm font-light leading-relaxed max-w-2xl mx-auto">
-            Black, White or Champagne Tuxedo for Gents · Formal Floor-Length Dresses
-            for Ladies.
+            Black, White or Champagne Tuxedo for Gents · Formal Floor-Length
+            Dresses for Ladies.
             <br />
             We kindly ask guests to dress in our wedding colours.
           </p>
 
-          <h3
-            className="text-2xl mb-8 text-[#1e2a3a]"
-            style={styles.fontSerif}
-          >
+          <h3 className="text-2xl mb-8 text-[#1e2a3a]" style={styles.fontSerif}>
             Our Colour Palette
           </h3>
 
           <div className="relative w-full max-w-4xl mx-auto mb-12 rounded-xl overflow-hidden shadow-xl border-4 border-white/50 bg-[#e6ceb1]">
             <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600164319491-03f4ae6bc8ea?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40 mix-blend-overlay"></div>
             <div className="grid grid-cols-3 h-48 md:h-64 relative z-10 px-4 py-8 gap-1 md:gap-2">
-              <div className="bg-black flex flex-col justify-end p-2 md:p-4 text-white/80 text-[10px] md:text-xs text-left"><span className="font-medium uppercase tracking-widest block">#000000</span><span className="font-medium uppercase tracking-widest block opacity-70">BLACK</span></div>
-              <div className="bg-white flex flex-col justify-end p-2 md:p-4 text-stone-800/80 text-[10px] md:text-xs text-left"><span className="font-medium uppercase tracking-widest block">#FFFFFF</span><span className="font-medium uppercase tracking-widest block opacity-70">WHITE</span></div>
-              <div className="bg-[#F7E7CE] flex flex-col justify-end p-2 md:p-4 text-stone-800/80 text-[10px] md:text-xs text-left"><span className="font-medium uppercase tracking-widest block">#F7E7CE</span><span className="font-medium uppercase tracking-widest block opacity-70">CHAMPAGNE</span></div>
+              <div className="bg-black flex flex-col justify-end p-2 md:p-4 text-white/80 text-[10px] md:text-xs text-left">
+                <span className="font-medium uppercase tracking-widest block">
+                  #000000
+                </span>
+                <span className="font-medium uppercase tracking-widest block opacity-70">
+                  BLACK
+                </span>
+              </div>
+              <div className="bg-white flex flex-col justify-end p-2 md:p-4 text-stone-800/80 text-[10px] md:text-xs text-left">
+                <span className="font-medium uppercase tracking-widest block">
+                  #FFFFFF
+                </span>
+                <span className="font-medium uppercase tracking-widest block opacity-70">
+                  WHITE
+                </span>
+              </div>
+              <div className="bg-[#F7E7CE] flex flex-col justify-end p-2 md:p-4 text-stone-800/80 text-[10px] md:text-xs text-left">
+                <span className="font-medium uppercase tracking-widest block">
+                  #F7E7CE
+                </span>
+                <span className="font-medium uppercase tracking-widest block opacity-70">
+                  CHAMPAGNE
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 md:gap-12 text-xs text-[#2e4558] tracking-wider mb-20">
             {[
               { hex: "#000000", name: "Black", desc: "Classic & Bold" },
-              { hex: "#FFFFFF", name: "White", desc: "Pure & Elegant", border: true },
-              { hex: "#F7E7CE", name: "Champagne", desc: "Soft & Luxurious", border: true },
+              {
+                hex: "#FFFFFF",
+                name: "White",
+                desc: "Pure & Elegant",
+                border: true,
+              },
+              {
+                hex: "#F7E7CE",
+                name: "Champagne",
+                desc: "Soft & Luxurious",
+                border: true,
+              },
             ].map((color) => (
               <motion.div
                 key={color.name}
@@ -693,10 +757,13 @@ export default function App() {
                 transition={{ duration: 0.2 }}
               >
                 <div
-                  className={`w-16 h-16 md:w-20 md:h-20 rounded-full mb-4 shadow-md ${color.border ? 'border border-[#e6ceb1]/50' : ''}`}
+                  className={`w-16 h-16 md:w-20 md:h-20 rounded-full mb-4 shadow-md ${color.border ? "border border-[#e6ceb1]/50" : ""}`}
                   style={{ backgroundColor: color.hex }}
                 />
-                <span className="font-medium text-stone-600 mb-1" style={styles.fontSerif}>
+                <span
+                  className="font-medium text-stone-600 mb-1"
+                  style={styles.fontSerif}
+                >
                   {color.name}
                 </span>
                 <span className="text-[8px] md:text-[9px] opacity-60 uppercase tracking-[0.2em] max-w-30">
@@ -707,7 +774,12 @@ export default function App() {
           </div>
 
           <div className="mb-16">
-            <h3 className="text-xl md:text-2xl mb-8 text-[#2e4558]" style={styles.fontSerif}>Inspiration</h3>
+            <h3
+              className="text-xl md:text-2xl mb-8 text-[#2e4558]"
+              style={styles.fontSerif}
+            >
+              Inspiration
+            </h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
               {[
                 { img: dresscode, text: "Black Floor-Length Gowns" },
@@ -715,20 +787,32 @@ export default function App() {
                 { img: dresscode2, text: "Classic Black Tuxedo" },
                 { img: dresscode4, text: "Black Double-Breasted Suit" },
                 { img: dresscode5, text: "Black Embellished Gown" },
-                { img: dresscode, text: "Elegant Black Dresses" }
+                { img: dresscode, text: "Elegant Black Dresses" },
               ].map((item, i) => (
-                <div key={i} className="relative h-64 md:h-80 rounded-lg overflow-hidden shadow-lg group">
-                  <img src={item.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div
+                  key={i}
+                  className="relative h-64 md:h-80 rounded-lg overflow-hidden shadow-lg group"
+                >
+                  <img
+                    src={item.img}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
                   <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-3 text-left">
-                    <p className="text-white/90 text-[9px] uppercase tracking-widest font-medium leading-relaxed">{item.text}</p>
+                    <p className="text-white/90 text-[9px] uppercase tracking-widest font-medium leading-relaxed">
+                      {item.text}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <p className="text-xs md:text-sm italic text-stone-500 max-w-2xl mx-auto" style={styles.fontSerif}>
-            Feel free to accessorise within the colour palette. We can't wait to see you looking fabulous!
+          <p
+            className="text-xs md:text-sm italic text-stone-500 max-w-2xl mx-auto"
+            style={styles.fontSerif}
+          >
+            Feel free to accessorise within the colour palette. We can't wait to
+            see you looking fabulous!
           </p>
         </motion.div>
       </section>
@@ -758,8 +842,12 @@ export default function App() {
             Please let us know if you can make it.
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-4 mb-8">
-            <span className="text-xs tracking-[0.15em] uppercase text-white/50 border border-white/10 px-4 py-1.5 rounded-full bg-white/5">Strictly by invitation</span>
-            <span className="text-xs tracking-[0.15em] uppercase text-white/50 border border-white/10 px-4 py-1.5 rounded-full bg-white/5">Strictly no children</span>
+            <span className="text-xs tracking-[0.15em] uppercase text-white/50 border border-white/10 px-4 py-1.5 rounded-full bg-white/5">
+              Strictly by invitation
+            </span>
+            <span className="text-xs tracking-[0.15em] uppercase text-white/50 border border-white/10 px-4 py-1.5 rounded-full bg-white/5">
+              Strictly no children
+            </span>
           </div>
           <p className="text-xs tracking-[0.2em] uppercase text-[#8b8c3c] font-medium mb-16">
             Please RSVP by 15 July 2026
@@ -770,25 +858,33 @@ export default function App() {
             className="text-left bg-white/5 backdrop-blur-xl border border-white/10 p-8 md:p-16 rounded-2xl shadow-2xl relative overflow-hidden"
             onSubmit={handleRSVPSubmit}
           >
-            {submitStatus === 'success' && (
-              <motion.div 
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            {submitStatus === "success" && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 className="absolute inset-0 z-20 bg-[#1a2332]/95 flex flex-col items-center justify-center p-8 text-center backdrop-blur-md"
               >
                 <Heart className="w-12 h-12 text-[#8b8c3c] mb-4 fill-[#8b8c3c]" />
-                <h3 className="text-2xl text-white mb-2" style={styles.fontSerif}>Thank You!</h3>
-                <p className="text-white/70 font-light text-sm max-w-sm">Your RSVP has been securely received.</p>
-                <button 
+                <h3
+                  className="text-2xl text-white mb-2"
+                  style={styles.fontSerif}
+                >
+                  Thank You!
+                </h3>
+                <p className="text-white/70 font-light text-sm max-w-sm">
+                  Your RSVP has been securely received.
+                </p>
+                <button
                   type="button"
-                  onClick={() => setSubmitStatus('idle')}
+                  onClick={() => setSubmitStatus("idle")}
                   className="mt-8 text-xs tracking-widest uppercase border border-[#8b8c3c] text-[#8b8c3c] px-6 py-2 rounded-full hover:bg-[#8b8c3c] hover:text-white transition-colors"
                 >
                   Close
                 </button>
               </motion.div>
             )}
-            
-            {submitStatus === 'error' && (
+
+            {submitStatus === "error" && (
               <div className="mb-8 p-4 bg-red-500/10 border border-red-500/20 text-red-200 text-sm rounded-lg text-center">
                 Something went wrong trying to send your RSVP. Please try again!
               </div>
@@ -894,10 +990,10 @@ export default function App() {
               className="bg-black/20 border border-white/10 p-4 rounded-lg text-sm w-full placeholder:text-white/30 outline-none focus:border-[#8b8c3c] focus:bg-white/10 transition-all resize-none mb-10 font-light"
             ></textarea>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={isSubmitting}
-              className={`w-full bg-[#2e4558] hover:bg-[#3d5a73] transition-all duration-300 py-5 text-xs uppercase tracking-[0.2em] font-medium rounded-lg text-white shadow-lg pointer-events-auto active:scale-[0.98] flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+              className={`w-full bg-[#2e4558] hover:bg-[#3d5a73] transition-all duration-300 py-5 text-xs uppercase tracking-[0.2em] font-medium rounded-lg text-white shadow-lg pointer-events-auto active:scale-[0.98] flex items-center justify-center gap-2 ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
             >
               {isSubmitting ? (
                 <>
@@ -912,13 +1008,26 @@ export default function App() {
         </motion.div>
       </section>
 
-      <footer className="py-10 text-center relative border-t border-[#8b8c3c]/20" style={styles.bgIvory}>
+      <footer
+        className="py-10 text-center relative border-t border-[#8b8c3c]/20"
+        style={styles.bgIvory}
+      >
         <div className="max-w-2xl mx-auto px-4 flex flex-col items-center">
-          <h2 className="text-4xl md:text-5xl text-[#2e4558] mb-6" style={styles.fontSerif}>
-            Junior <span className="text-[#8b8c3c] italic text-3xl md:text-4xl mx-2">&</span> Rita
+          <h2
+            className="text-4xl md:text-5xl text-[#2e4558] mb-6"
+            style={styles.fontSerif}
+          >
+            Junior{" "}
+            <span className="text-[#8b8c3c] italic text-3xl md:text-4xl mx-2">
+              &
+            </span>{" "}
+            Rita
           </h2>
-          
-          <div className="flex items-center justify-center gap- text-[#8b8c3c] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2" style={styles.fontSerif}>
+
+          <div
+            className="flex items-center justify-center gap- text-[#8b8c3c] text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2"
+            style={styles.fontSerif}
+          >
             <span>15</span>
             <span className="w-1 h-1 rounded-full bg-[#2e4558]/30"></span>
             <span>08</span>
@@ -937,18 +1046,28 @@ export default function App() {
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8b8c3c] font-medium flex items-center gap-2">
                 <MessageCircle className="w-3 h-3" /> WhatsApp
               </span>
-              <a href="https://wa.me/263776978158" target="_blank" rel="noreferrer" className="text-stone-600 hover:text-[#2e4558] transition-colors text-sm" style={styles.fontSerif}>
+              <a
+                href="https://wa.me/263776978158"
+                target="_blank"
+                rel="noreferrer"
+                className="text-stone-600 hover:text-[#2e4558] transition-colors text-sm"
+                style={styles.fontSerif}
+              >
                 0776 978 158
               </a>
             </div>
-            
+
             <div className="hidden md:block w-px h-8 bg-[#8b8c3c]/20" />
-            
+
             <div className="text-center md:text-left flex flex-col items-center md:items-start gap-1">
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8b8c3c] font-medium flex items-center gap-2">
                 <Phone className="w-3 h-3" /> Calls
               </span>
-              <a href="tel:+263779449218" className="text-stone-600 hover:text-[#2e4558] transition-colors text-sm" style={styles.fontSerif}>
+              <a
+                href="tel:+263779449218"
+                className="text-stone-600 hover:text-[#2e4558] transition-colors text-sm"
+                style={styles.fontSerif}
+              >
                 0779 449 218
               </a>
             </div>
